@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require("electron");
 
 function createWindow() {
 
@@ -9,6 +9,20 @@ function createWindow() {
     webPreferences: {
         preload: __dirname + "/preload.js"
     }
+});
+
+   ipcMain.on("open-site", (event, url) => {
+
+    const siteWindow = new BrowserWindow({
+
+        width: 1600,
+        height: 900,
+
+        autoHideMenuBar: true
+    });
+
+    siteWindow.loadURL(url);
+
 });
 
     win.loadFile('haven.html');
