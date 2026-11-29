@@ -1,28 +1,5 @@
-const path = require("path");
 const { app, BrowserWindow, ipcMain } = require("electron");
 
-const win = new BrowserWindow({
-    width: 1400,
-    height: 900,
-
-    webPreferences: {
-        preload: path.join(__dirname, "preload.js"),
-        contextIsolation: true,
-        nodeIntegration: false
-    }
-});
-
-win.webContents.openDevTools();
-
-console.log(
-    "Preload path:",
-    path.join(__dirname, "preload.js")
-);
-    // Load Haven
-    win.loadFile("haven.html");
-}
-
-// Listen for requests from Haven
 ipcMain.on("open-site", (event, url) => {
 
     const siteWindow = new BrowserWindow({
@@ -34,5 +11,22 @@ ipcMain.on("open-site", (event, url) => {
     siteWindow.loadURL(url);
 
 });
+
+function createWindow() {
+
+    const win = new BrowserWindow({
+        width: 1400,
+        height: 900,
+
+        webPreferences: {
+            preload: __dirname + "/preload.js"
+        }
+    });
+
+    win.webContents.openDevTools();
+
+    win.loadFile("haven.html");
+
+}
 
 app.whenReady().then(createWindow);
