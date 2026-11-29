@@ -1,3 +1,5 @@
+alert("PRELOAD LOADED");
+
 console.log("PRELOAD LOADED");
 
 const { contextBridge, ipcRenderer } = require("electron");
