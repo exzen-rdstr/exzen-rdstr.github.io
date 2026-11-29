@@ -7,7 +7,7 @@ function createWindow() {
     height: 900,
 
     webPreferences: {
-        preload: __dirname + "/preload.js"
+        preload: path.join(__dirname, "preload.js")
     }
 });
 
